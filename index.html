@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise ❤️</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff85a1;
+            --lavender: #d4a5ff;
+            --peach: #ffb5a7;
+            --glass: rgba(255, 255, 255, 0.25);
+            --text: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* We use a custom cursor */
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5, #fff3e0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text);
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Background Elements --- */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            filter: blur(20px);
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-100px) translateX(50px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+
+        /* --- Custom Cursor --- */
+        #cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 133, 161, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 15px rgba(255, 133, 161, 0.8);
+        }
+
+        /* --- Layout --- */
+        .container {
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            z-index: 10;
+            perspective: 1000px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- Transitions --- */
+        .hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* --- Typography --- */
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .surprise-text {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            min-height: 100px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--pink);
+            margin-top: 30px;
+            display: block;
+        }
+
+        .heart-beat {
+            display: inline-block;
+            color: #ff4d6d;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            background: white;
+            color: var(--pink);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(255, 133, 161, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 133, 161, 0.5);
+            background: #fffafa;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .pulse {
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 133, 161, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 133, 161, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 133, 161, 0); }
+        }
+
+        /* --- Audio Controls --- */
+        #audio-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 1.2rem;
+        }
+
+        /* --- Floating Hearts --- */
+        .heart-float {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5) rotate(45deg); opacity: 0; }
+        }
+
+        /* Loading Spinner */
+        .loader {
+            border: 3px solid rgba(255, 133, 161, 0.2);
+            border-top: 3px solid var(--pink);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 400px) {
+            h1 { font-size: 1.8rem; }
+            .surprise-text { font-size: 1.1rem; }
+            .glass-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor">❤️</div>
+    <div id="particles-container"></div>
+
+    <div id="audio-toggle" onclick="toggleAudio()">
+        <span id="audio-icon">🔇</span>
+    </div>
+
+    <!-- Hidden audio elements -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="chime-sound">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- FIRST PAGE -->
+        <div id="page-1" class="glass-card fade-in">
+            <h1>Hey Aini <span class="heart-beat">❤️</span></h1>
+            <p style="margin-bottom: 30px; font-size: 1.1rem; color: #666;">Someone made something special for you...</p>
+            <button class="btn pulse" onclick="openSurprise()">
+                Tap to open your surprise 💌
+            </button>
+        </div>
+
+        <!-- SECOND PAGE -->
+        <div id="page-2" class="glass-card hidden">
+            <h1 id="surprise-header">Aini <span class="heart-beat">❤️</span></h1>
+            <div class="surprise-text" id="typewriter-text"></div>
+            
+            <div id="signature-block" class="hidden" style="transition: opacity 1s ease;">
+                <span class="signature">— From someone who really likes you 😉❤️</span>
+                <span style="font-family: 'Quicksand', sans-serif; font-weight: bold; font-size: 1.4rem; color: var(--lavender);">(Junaid 💫)</span>
+                
+                <div style="margin-top: 40px;">
+                    <button class="btn" onclick="showAiPage()">
+                        One more thing 💖
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI MAGIC PAGE -->
+        <div id="page-ai" class="glass-card hidden">
+            <h1 style="color: var(--pink);">✨ Magic Note ✨</h1>
+            <p style="font-size: 0.9rem; margin-bottom: 20px; color: #888;">Ask the stars for a special message just for you...</p>
+            <div id="ai-response" class="surprise-text" style="font-style: italic; font-size: 1.1rem;">
+                "Click the button below to receive a note written by the universe..."
+            </div>
+            
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                <button id="ai-btn" class="btn" onclick="generateAiMessage()">
+                    <span>✨ Generate Magic Note ✨</span>
+                    <div id="ai-loader" class="loader"></div>
+                </button>
+                <button class="btn" style="font-size: 0.9rem; opacity: 0.8;" onclick="showFinalMsg()">
+                    Next ❤️
+                </button>
+            </div>
+        </div>
+
+        <!-- FINAL MESSAGE -->
+        <div id="page-3" class="glass-card hidden">
+            <h1 style="color: var(--pink);">😊</h1>
+            <p class="surprise-text" style="min-height: auto;">
+                I just wanted to make you smile today...<br>
+                And maybe… be the reason behind that smile ❤️
+            </p>
+            <button class="btn" onclick="reset()">Close with a Smile ✨</button>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = ""; // Set by runtime
+        const p1 = document.getElementById('page-1');
+        const p2 = document.getElementById('page-2');
+        const pAi = document.getElementById('page-ai');
+        const p3 = document.getElementById('page-3');
+        const bgMusic = document.getElementById('bg-music');
+        const chime = document.getElementById('chime-sound');
+        const audioIcon = document.getElementById('audio-icon');
+        const cursor = document.getElementById('cursor');
+        const particlesContainer = document.getElementById('particles-container');
+
+        let isMusicPlaying = false;
+
+        // --- Gemini Integration Logic ---
+        async function fetchGeminiMessage(prompt, retries = 0) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: "You are a romantic poet and a caring friend named the 'Universal Love Star'. Write extremely short (2-3 sentences), cute, emotional, and poetic compliments or love notes for someone named Aini. Use emojis like ✨, ❤️, 💫. Keep it respectful but deeply romantic." }] }
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error('API Error');
+
+                const result = await response.json();
+                return result.candidates?.[0]?.content?.parts?.[0]?.text;
+            } catch (error) {
+                if (retries < 5) {
+                    const delay = Math.pow(2, retries) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return fetchGeminiMessage(prompt, retries + 1);
+                }
+                throw error;
+            }
+        }
+
+        async function generateAiMessage() {
+            const btn = document.getElementById('ai-btn');
+            const loader = document.getElementById('ai-loader');
+            const responseDiv = document.getElementById('ai-response');
+            
+            btn.disabled = true;
+            loader.style.display = 'inline-block';
+            responseDiv.style.opacity = '0.5';
+            
+            try {
+                const prompt = "Write a unique sweet note for Aini that mentions her beauty and how much she is appreciated.";
+                const message = await fetchGeminiMessage(prompt);
+                
+                responseDiv.style.opacity = '0';
+                setTimeout(() => {
+                    responseDiv.innerText = message;
+                    responseDiv.style.opacity = '1';
+                }, 300);
+                
+                // Spawn burst of hearts
+                for(let i=0; i<10; i++) spawnHeart();
+
+            } catch (error) {
+                responseDiv.innerText = "The stars are a bit shy right now... but they still think you're amazing! ❤️";
+            } finally {
+                btn.disabled = false;
+                loader.style.display = 'none';
+            }
+        }
+
+        // --- Custom Cursor Movement ---
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            if (Math.random() > 0.9) createSparkle(e.clientX, e.clientY);
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.fontSize = (Math.random() * 10 + 5) + 'px';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '9998';
+            document.body.appendChild(sparkle);
+            setTimeout(() => {
+                sparkle.style.transition = 'all 1s ease';
+                sparkle.style.transform = `translate(${(Math.random()-0.5)*50}px, ${(Math.random()-0.5)*50}px)`;
+                sparkle.style.opacity = '0';
+                setTimeout(() => sparkle.remove(), 1000);
+            }, 50);
+        }
+
+        // --- Background Bokeh ---
+        for (let i = 0; i < 15; i++) {
+            const bokeh = document.createElement('div');
+            bokeh.className = 'bokeh';
+            const size = Math.random() * 150 + 50;
+            bokeh.style.width = size + 'px';
+            bokeh.style.height = size + 'px';
+            bokeh.style.left = Math.random() * 100 + 'vw';
+            bokeh.style.top = Math.random() * 100 + 'vh';
+            bokeh.style.animationDelay = (Math.random() * 5) + 's';
+            particlesContainer.appendChild(bokeh);
+        }
+
+        // --- Interactions ---
+        function toggleAudio() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                audioIcon.innerText = '🔇';
+            } else {
+                bgMusic.play().catch(() => {});
+                audioIcon.innerText = '🔊';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        function openSurprise() {
+            chime.play();
+            if (!isMusicPlaying) toggleAudio();
+            p1.style.opacity = '0';
+            p1.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                p1.classList.add('hidden');
+                p2.classList.remove('hidden');
+                p2.classList.add('fade-in');
+                startTyping();
+            }, 800);
+            for(let i=0; i<15; i++) setTimeout(() => spawnHeart(), i * 100);
+        }
+
+        function startTyping() {
+            const text = "Your eyes are so pretty… \nI swear I could get lost in them forever. \nYou don’t even realize how special you are to me 💫";
+            const target = document.getElementById('typewriter-text');
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+                    i++;
+                    setTimeout(type, 60);
+                } else {
+                    const sig = document.getElementById('signature-block');
+                    sig.classList.remove('hidden');
+                    sig.classList.add('fade-in');
+                }
+            }
+            type();
+        }
+
+        function showAiPage() {
+            p2.style.opacity = '0';
+            setTimeout(() => {
+                p2.classList.add('hidden');
+                pAi.classList.remove('hidden');
+                pAi.classList.add('fade-in');
+            }, 800);
+        }
+
+        function showFinalMsg() {
+            pAi.style.opacity = '0';
+            setTimeout(() => {
+                pAi.classList.add('hidden');
+                p3.classList.remove('hidden');
+                p3.classList.add('fade-in');
+                for(let i=0; i<20; i++) setTimeout(() => spawnHeart(), i * 50);
+            }, 800);
+        }
+
+        function reset() {
+            p3.style.opacity = '0';
+            setTimeout(() => window.location.reload(), 800);
+        }
+
+        function spawnHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = ['❤️', '💖', '💕', '✨', '🌸'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 80 + 10 + 'vw';
+            heart.style.top = '80vh';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        setInterval(() => {
+            if (!p1.classList.contains('hidden') || !p2.classList.contains('hidden') || !pAi.classList.contains('hidden')) {
+                spawnHeart();
+            }
+        }, 3000);
+
+    </script>
+</body>
+</html>
