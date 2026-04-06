@@ -19,7 +19,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            cursor: none; /* We use a custom cursor */
+            cursor: none;
         }
 
         body {
@@ -41,7 +41,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* --- Background Elements --- */
         #particles-container {
             position: fixed;
             top: 0;
@@ -67,7 +66,6 @@
             100% { transform: translateY(0) translateX(0); }
         }
 
-        /* --- Custom Cursor --- */
         #cursor {
             position: fixed;
             width: 20px;
@@ -85,7 +83,6 @@
             box-shadow: 0 0 15px rgba(255, 133, 161, 0.8);
         }
 
-        /* --- Layout --- */
         .container {
             width: 90%;
             max-width: 500px;
@@ -103,9 +100,10 @@
             padding: 40px 30px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
             transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 85vh;
+            overflow-y: auto;
         }
 
-        /* --- Transitions --- */
         .hidden {
             display: none;
             opacity: 0;
@@ -121,7 +119,6 @@
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        /* --- Typography --- */
         h1 {
             font-size: 2.2rem;
             margin-bottom: 20px;
@@ -130,17 +127,17 @@
         }
 
         .surprise-text {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             line-height: 1.6;
-            margin-bottom: 30px;
-            min-height: 100px;
+            margin-bottom: 25px;
+            min-height: 80px;
         }
 
         .signature {
             font-family: 'Dancing Script', cursive;
             font-size: 1.8rem;
             color: var(--pink);
-            margin-top: 30px;
+            margin-top: 25px;
             display: block;
         }
 
@@ -158,35 +155,43 @@
             60% { transform: scale(1); }
         }
 
-        /* --- Buttons --- */
         .btn {
             background: white;
             color: var(--pink);
             border: none;
-            padding: 15px 30px;
+            padding: 12px 24px;
             border-radius: 50px;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
-            box-shadow: 0 5px 20px rgba(255, 133, 161, 0.3);
+            box-shadow: 0 5px 20px rgba(255, 133, 161, 0.2);
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
-            margin: 5px;
+            margin: 8px;
+            width: 100%;
         }
 
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 133, 161, 0.5);
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 133, 161, 0.4);
             background: #fffafa;
         }
 
         .btn:disabled {
             opacity: 0.6;
             cursor: wait;
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.5);
         }
 
         .pulse {
@@ -199,7 +204,6 @@
             100% { box-shadow: 0 0 0 0 rgba(255, 133, 161, 0); }
         }
 
-        /* --- Audio Controls --- */
         #audio-toggle {
             position: fixed;
             bottom: 20px;
@@ -219,7 +223,6 @@
             font-size: 1.2rem;
         }
 
-        /* --- Floating Hearts --- */
         .heart-float {
             position: absolute;
             pointer-events: none;
@@ -232,13 +235,12 @@
             100% { transform: translateY(-200px) scale(1.5) rotate(45deg); opacity: 0; }
         }
 
-        /* Loading Spinner */
         .loader {
-            border: 3px solid rgba(255, 133, 161, 0.2);
-            border-top: 3px solid var(--pink);
+            border: 2px solid rgba(255, 133, 161, 0.2);
+            border-top: 2px solid var(--pink);
             border-radius: 50%;
-            width: 20px;
-            height: 20px;
+            width: 16px;
+            height: 16px;
             animation: spin 1s linear infinite;
             display: none;
         }
@@ -248,7 +250,6 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* --- Mobile Responsive --- */
         @media (max-width: 400px) {
             h1 { font-size: 1.8rem; }
             .surprise-text { font-size: 1.1rem; }
@@ -265,7 +266,6 @@
         <span id="audio-icon">🔇</span>
     </div>
 
-    <!-- Hidden audio elements -->
     <audio id="bg-music" loop>
         <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
     </audio>
@@ -274,7 +274,7 @@
     </audio>
 
     <div class="container">
-        <!-- FIRST PAGE -->
+        <!-- PAGE 1: INTRO -->
         <div id="page-1" class="glass-card fade-in">
             <h1>Hey Aini <span class="heart-beat">❤️</span></h1>
             <p style="margin-bottom: 30px; font-size: 1.1rem; color: #666;">Someone made something special for you...</p>
@@ -283,43 +283,55 @@
             </button>
         </div>
 
-        <!-- SECOND PAGE -->
+        <!-- PAGE 2: MESSAGE -->
         <div id="page-2" class="glass-card hidden">
-            <h1 id="surprise-header">Aini <span class="heart-beat">❤️</span></h1>
+            <h1>Aini <span class="heart-beat">❤️</span></h1>
             <div class="surprise-text" id="typewriter-text"></div>
             
-            <div id="signature-block" class="hidden" style="transition: opacity 1s ease;">
+            <div id="signature-block" class="hidden">
                 <span class="signature">— From someone who really likes you 😉❤️</span>
-                <span style="font-family: 'Quicksand', sans-serif; font-weight: bold; font-size: 1.4rem; color: var(--lavender);">(Junaid 💫)</span>
+                <span style="font-weight: bold; font-size: 1.4rem; color: var(--lavender);">(Junaid 💫)</span>
                 
-                <div style="margin-top: 40px;">
-                    <button class="btn" onclick="showAiPage()">
-                        One more thing 💖
+                <div style="margin-top: 30px;">
+                    <button class="btn" onclick="showGalaxyPage()">
+                        Explore the Galaxy of Wonders ✨
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- AI MAGIC PAGE -->
+        <!-- PAGE AI: GALAXY OF WONDERS -->
         <div id="page-ai" class="glass-card hidden">
-            <h1 style="color: var(--pink);">✨ Magic Note ✨</h1>
-            <p style="font-size: 0.9rem; margin-bottom: 20px; color: #888;">Ask the stars for a special message just for you...</p>
-            <div id="ai-response" class="surprise-text" style="font-style: italic; font-size: 1.1rem;">
-                "Click the button below to receive a note written by the universe..."
+            <h1 style="color: var(--pink);">✨ Galaxy of Wonders ✨</h1>
+            <p style="font-size: 0.9rem; margin-bottom: 20px; color: #888;">Interact with the stars to see what they say about you...</p>
+            
+            <div id="ai-response" class="surprise-text" style="font-style: italic; font-size: 1.1rem; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px;">
+                "Pick a star to reveal a secret..."
             </div>
             
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                <button id="ai-btn" class="btn" onclick="generateAiMessage()">
-                    <span>✨ Generate Magic Note ✨</span>
-                    <div id="ai-loader" class="loader"></div>
+            <div id="tts-container" class="hidden" style="margin-bottom: 20px;">
+                <button id="tts-btn" class="btn btn-small" onclick="readAloud()">
+                    <span>🔊 Listen to the Stars </span>
+                    <div id="tts-loader" class="loader"></div>
                 </button>
-                <button class="btn" style="font-size: 0.9rem; opacity: 0.8;" onclick="showFinalMsg()">
-                    Next ❤️
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+                <button id="btn-note" class="btn" onclick="generateNote()">
+                    <span>✨ Get a Magic Note ✨</span>
+                    <div id="note-loader" class="loader"></div>
+                </button>
+                <button id="btn-adventure" class="btn" onclick="generateAdventure()">
+                    <span>✨ Predict a Future Adventure ✨</span>
+                    <div id="adv-loader" class="loader"></div>
+                </button>
+                <button class="btn btn-small" style="margin-top: 15px; width: auto;" onclick="showFinalMsg()">
+                    One final thought ❤️
                 </button>
             </div>
         </div>
 
-        <!-- FINAL MESSAGE -->
+        <!-- PAGE 3: FINAL -->
         <div id="page-3" class="glass-card hidden">
             <h1 style="color: var(--pink);">😊</h1>
             <p class="surprise-text" style="min-height: auto;">
@@ -331,7 +343,7 @@
     </div>
 
     <script>
-        const apiKey = ""; // Set by runtime
+        const apiKey = ""; 
         const p1 = document.getElementById('page-1');
         const p2 = document.getElementById('page-2');
         const pAi = document.getElementById('page-ai');
@@ -343,129 +355,153 @@
         const particlesContainer = document.getElementById('particles-container');
 
         let isMusicPlaying = false;
+        let lastGeneratedText = "";
 
-        // --- Gemini Integration Logic ---
-        async function fetchGeminiMessage(prompt, retries = 0) {
+        // --- GEMINI API HELPERS ---
+
+        async function fetchGemini(prompt, system, retries = 0) {
             const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-            
-            const payload = {
-                contents: [{ parts: [{ text: prompt }] }],
-                systemInstruction: { parts: [{ text: "You are a romantic poet and a caring friend named the 'Universal Love Star'. Write extremely short (2-3 sentences), cute, emotional, and poetic compliments or love notes for someone named Aini. Use emojis like ✨, ❤️, 💫. Keep it respectful but deeply romantic." }] }
-            };
-
             try {
                 const response = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        systemInstruction: { parts: [{ text: system }] }
+                    })
                 });
-
-                if (!response.ok) throw new Error('API Error');
-
+                if (!response.ok) throw new Error('API Busy');
                 const result = await response.json();
                 return result.candidates?.[0]?.content?.parts?.[0]?.text;
             } catch (error) {
                 if (retries < 5) {
-                    const delay = Math.pow(2, retries) * 1000;
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    return fetchGeminiMessage(prompt, retries + 1);
+                    await new Promise(r => setTimeout(r, Math.pow(2, retries) * 1000));
+                    return fetchGemini(prompt, system, retries + 1);
                 }
                 throw error;
             }
         }
 
-        async function generateAiMessage() {
-            const btn = document.getElementById('ai-btn');
-            const loader = document.getElementById('ai-loader');
-            const responseDiv = document.getElementById('ai-response');
-            
+        async function fetchGeminiTTS(text, retries = 0) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Say cheerfully: ${text}` }] }],
+                        generationConfig: { 
+                            responseModalities: ["AUDIO"], 
+                            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } 
+                        }
+                    })
+                });
+                if (!response.ok) throw new Error('TTS Busy');
+                const result = await response.json();
+                return result.candidates[0].content.parts[0].inlineData;
+            } catch (error) {
+                if (retries < 5) {
+                    await new Promise(r => setTimeout(r, Math.pow(2, retries) * 1000));
+                    return fetchGeminiTTS(text, retries + 1);
+                }
+                throw error;
+            }
+        }
+
+        // --- UI ACTIONS ---
+
+        async function generateNote() {
+            setLoading('note', true);
+            const system = "You are a romantic poet. Write a short, cute, emotional compliment for Aini (2 sentences max). Use emojis ✨❤️.";
+            const text = await fetchGemini("Write a unique sweet note for Aini.", system);
+            updateAiResponse(text);
+            setLoading('note', false);
+        }
+
+        async function generateAdventure() {
+            setLoading('adventure', true);
+            const system = "You are a storyteller of beautiful futures. Describe one specific romantic memory Junaid and Aini will make in the future (3 sentences max). Start with 'One day, we will...'. Use emojis 💫🌸.";
+            const text = await fetchGemini("Predict a future adventure for Aini and Junaid.", system);
+            updateAiResponse(text);
+            setLoading('adventure', false);
+        }
+
+        function updateAiResponse(text) {
+            const resp = document.getElementById('ai-response');
+            lastGeneratedText = text;
+            resp.style.opacity = '0';
+            setTimeout(() => {
+                resp.innerText = text;
+                resp.style.opacity = '1';
+                document.getElementById('tts-container').classList.remove('hidden');
+                for(let i=0; i<8; i++) spawnHeart();
+            }, 300);
+        }
+
+        async function readAloud() {
+            const btn = document.getElementById('tts-btn');
+            const loader = document.getElementById('tts-loader');
             btn.disabled = true;
             loader.style.display = 'inline-block';
-            responseDiv.style.opacity = '0.5';
             
             try {
-                const prompt = "Write a unique sweet note for Aini that mentions her beauty and how much she is appreciated.";
-                const message = await fetchGeminiMessage(prompt);
-                
-                responseDiv.style.opacity = '0';
-                setTimeout(() => {
-                    responseDiv.innerText = message;
-                    responseDiv.style.opacity = '1';
-                }, 300);
-                
-                // Spawn burst of hearts
-                for(let i=0; i<10; i++) spawnHeart();
-
-            } catch (error) {
-                responseDiv.innerText = "The stars are a bit shy right now... but they still think you're amazing! ❤️";
+                const audioData = await fetchGeminiTTS(lastGeneratedText);
+                const wavBlob = pcmToWav(audioData.data, 24000); // 24kHz default
+                const audioUrl = URL.createObjectURL(wavBlob);
+                const audio = new Audio(audioUrl);
+                audio.play();
+            } catch (e) {
+                console.error("TTS failed");
             } finally {
                 btn.disabled = false;
                 loader.style.display = 'none';
             }
         }
 
-        // --- Custom Cursor Movement ---
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-            if (Math.random() > 0.9) createSparkle(e.clientX, e.clientY);
-        });
-
-        function createSparkle(x, y) {
-            const sparkle = document.createElement('div');
-            sparkle.innerHTML = '✨';
-            sparkle.style.position = 'fixed';
-            sparkle.style.left = x + 'px';
-            sparkle.style.top = y + 'px';
-            sparkle.style.fontSize = (Math.random() * 10 + 5) + 'px';
-            sparkle.style.pointerEvents = 'none';
-            sparkle.style.zIndex = '9998';
-            document.body.appendChild(sparkle);
-            setTimeout(() => {
-                sparkle.style.transition = 'all 1s ease';
-                sparkle.style.transform = `translate(${(Math.random()-0.5)*50}px, ${(Math.random()-0.5)*50}px)`;
-                sparkle.style.opacity = '0';
-                setTimeout(() => sparkle.remove(), 1000);
-            }, 50);
+        function setLoading(type, isLoading) {
+            const btn = document.getElementById(`btn-${type}`);
+            const loader = document.getElementById(`${type === 'note' ? 'note' : 'adv'}-loader`);
+            btn.disabled = isLoading;
+            loader.style.display = isLoading ? 'inline-block' : 'none';
         }
 
-        // --- Background Bokeh ---
-        for (let i = 0; i < 15; i++) {
-            const bokeh = document.createElement('div');
-            bokeh.className = 'bokeh';
-            const size = Math.random() * 150 + 50;
-            bokeh.style.width = size + 'px';
-            bokeh.style.height = size + 'px';
-            bokeh.style.left = Math.random() * 100 + 'vw';
-            bokeh.style.top = Math.random() * 100 + 'vh';
-            bokeh.style.animationDelay = (Math.random() * 5) + 's';
-            particlesContainer.appendChild(bokeh);
+        // --- PCM TO WAV HELPER ---
+        function pcmToWav(base64Pcm, sampleRate) {
+            const pcmData = Uint8Array.from(atob(base64Pcm), c => c.charCodeAt(0)).buffer;
+            const wavHeader = new ArrayBuffer(44);
+            const view = new DataView(wavHeader);
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) view.setUint8(offset + i, string.charCodeAt(i));
+            };
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + pcmData.byteLength, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(36, 'data');
+            view.setUint32(40, pcmData.byteLength, true);
+            return new Blob([wavHeader, pcmData], { type: 'audio/wav' });
         }
 
-        // --- Interactions ---
-        function toggleAudio() {
-            if (isMusicPlaying) {
-                bgMusic.pause();
-                audioIcon.innerText = '🔇';
-            } else {
-                bgMusic.play().catch(() => {});
-                audioIcon.innerText = '🔊';
-            }
-            isMusicPlaying = !isMusicPlaying;
-        }
+        // --- CORE NAVIGATION ---
 
         function openSurprise() {
             chime.play();
             if (!isMusicPlaying) toggleAudio();
             p1.style.opacity = '0';
-            p1.style.transform = 'scale(1.2)';
+            p1.style.transform = 'scale(1.1)';
             setTimeout(() => {
                 p1.classList.add('hidden');
                 p2.classList.remove('hidden');
                 p2.classList.add('fade-in');
                 startTyping();
-            }, 800);
-            for(let i=0; i<15; i++) setTimeout(() => spawnHeart(), i * 100);
+            }, 600);
         }
 
         function startTyping() {
@@ -476,23 +512,22 @@
                 if (i < text.length) {
                     target.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
                     i++;
-                    setTimeout(type, 60);
+                    setTimeout(type, 50);
                 } else {
-                    const sig = document.getElementById('signature-block');
-                    sig.classList.remove('hidden');
-                    sig.classList.add('fade-in');
+                    document.getElementById('signature-block').classList.remove('hidden');
+                    document.getElementById('signature-block').classList.add('fade-in');
                 }
             }
             type();
         }
 
-        function showAiPage() {
+        function showGalaxyPage() {
             p2.style.opacity = '0';
             setTimeout(() => {
                 p2.classList.add('hidden');
                 pAi.classList.remove('hidden');
                 pAi.classList.add('fade-in');
-            }, 800);
+            }, 600);
         }
 
         function showFinalMsg() {
@@ -501,31 +536,64 @@
                 pAi.classList.add('hidden');
                 p3.classList.remove('hidden');
                 p3.classList.add('fade-in');
-                for(let i=0; i<20; i++) setTimeout(() => spawnHeart(), i * 50);
-            }, 800);
+            }, 600);
         }
 
-        function reset() {
-            p3.style.opacity = '0';
-            setTimeout(() => window.location.reload(), 800);
+        function reset() { window.location.reload(); }
+
+        // --- VISUALS ---
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            if (Math.random() > 0.92) createSparkle(e.clientX, e.clientY);
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.fontSize = '12px';
+            sparkle.style.pointerEvents = 'none';
+            document.body.appendChild(sparkle);
+            setTimeout(() => {
+                sparkle.style.transition = 'all 1s ease';
+                sparkle.style.transform = `translate(${(Math.random()-0.5)*40}px, ${(Math.random()-0.5)*40}px)`;
+                sparkle.style.opacity = '0';
+                setTimeout(() => sparkle.remove(), 1000);
+            }, 50);
         }
 
         function spawnHeart() {
             const heart = document.createElement('div');
             heart.className = 'heart-float';
-            heart.innerHTML = ['❤️', '💖', '💕', '✨', '🌸'][Math.floor(Math.random() * 5)];
-            heart.style.left = Math.random() * 80 + 10 + 'vw';
-            heart.style.top = '80vh';
-            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            heart.innerHTML = ['❤️', '💖', '💕', '✨'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 90 + 5 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
             document.body.appendChild(heart);
             setTimeout(() => heart.remove(), 4000);
         }
 
-        setInterval(() => {
-            if (!p1.classList.contains('hidden') || !p2.classList.contains('hidden') || !pAi.classList.contains('hidden')) {
-                spawnHeart();
-            }
-        }, 3000);
+        function toggleAudio() {
+            isMusicPlaying ? bgMusic.pause() : bgMusic.play().catch(() => {});
+            audioIcon.innerText = isMusicPlaying ? '🔇' : '🔊';
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        for (let i = 0; i < 12; i++) {
+            const b = document.createElement('div');
+            b.className = 'bokeh';
+            const s = Math.random() * 100 + 50;
+            b.style.width = b.style.height = s + 'px';
+            b.style.left = Math.random() * 100 + 'vw';
+            b.style.top = Math.random() * 100 + 'vh';
+            particlesContainer.appendChild(b);
+        }
+
+        setInterval(() => { if(!p3.classList.contains('hidden')) spawnHeart(); }, 2000);
 
     </script>
 </body>
